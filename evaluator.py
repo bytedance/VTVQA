@@ -237,7 +237,7 @@ class EvalAIAnswerProcessor:
         out_text = []
         temp_text = in_text.lower().split()
         for word in temp_text:
-            word = self.NUMBER_MAP.setdefault(word, word)
+            word = self.NUMBER_MAP.get(word, word)
             if word not in self.ARTICLES:
                 out_text.append(word)
             else:
